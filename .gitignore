@@ -1,0 +1,17 @@
+# Archivos auxiliares de compilación de LaTeX
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Opcional: si NO quieres subir el PDF compilado, deja la línea de abajo.
+# Si SÍ quieres subir main.pdf a GitHub, bórrala o ponle un # delante.
+*.pdf
+
+# Archivos del sistema (macOS)
+.DS_Store
