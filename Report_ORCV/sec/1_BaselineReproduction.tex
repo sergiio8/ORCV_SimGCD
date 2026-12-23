@@ -2,23 +2,34 @@
 \label{sec:intro}
 
 Throughout this section, we describe the experiments conducted to reproduce the baselines presented 
-in the SimGCD paper. We compare the obtained results against those reported in the original tables, 
-analyze the loss evolution, and discuss key findings regarding the accuracy on both 
-old (known) and new (novel) classes. Table~\ref{tab:dataset_stats} summarizes the dataset splits used in our experiments.
+in the SimGCD paper. Our CUB-200-2011 and Stanford Cars experiments were trained for 200 epochs using 
+the official SimGCD hyperparameters on a single NVIDIA L4 GPU (\texttt{g2-standard-4} instance on 
+Google Cloud), requiring approximately 6 hours and 7 hours to train, respectively. 
+We compare the obtained results against those reported in the original tables, analyze the loss 
+evolution, and discuss key findings regarding the accuracy on both old (known) and new (novel) 
+classes. Table~\ref{tab:datasets} summarizes the dataset splits used in our experiments.
+
 
 \begin{table}[htbp]
-    \centering
-    \caption{Statistics of the datasets used for Generalized Category Discovery (GCD).}
-    \label{tab:dataset_stats}
-    \begin{tabular}{@{}lcccc@{}}
-        \toprule
-        \multirow{2}{*}{\textbf{Dataset}} & \multicolumn{2}{c}{\textbf{Labelled ($D_L$)}} & \multicolumn{2}{c}{\textbf{Unlabelled ($D_U$)}} \\ \cmidrule(lr){2-3} \cmidrule(l){4-5}
-                      & \textbf{\# Images} & \textbf{\# Classes} & \textbf{\# Images} & \textbf{\# Classes} \\ \midrule
-        CUB-200-2011  & 1.5K               & 100                 & 4.5K               & 200                 \\
-        Stanford Cars & 2.0K               & 98                  & 6.1K               & 196                 \\
-        CIFAR-100     & --                 & --                  & --                 & --                  \\ \bottomrule
-    \end{tabular}
+  \centering
+  \caption{Statistics of the datasets used for Generalized Category Discovery (GCD).}
+  \label{tab:datasets}
+  \setlength{\tabcolsep}{4pt} % reduce el espacio entre columnas
+  \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{lcccc}
+      \toprule
+      \multirow{2}{*}{\textbf{Dataset}} & \multicolumn{2}{c}{\textbf{Labelled ($D_L$)}} & \multicolumn{2}{c}{\textbf{Unlabelled ($D_U$)}} \\
+      \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+      & \# Images & \# Classes & \# Images & \# Classes \\
+      \midrule
+      CUB-200-2011  & 1.5K & 100 & 4.5K & 200 \\
+      Stanford Cars & 2.0K & 98  & 6.1K & 196 \\
+      CIFAR-100     & --   & --  & --   & --  \\
+      \bottomrule
+    \end{tabular}%
+  }
 \end{table}
+
 
 Table~\ref{tab:min_losses} reports the minimum batch loss values recorded during the final training epoch.
 
@@ -26,6 +37,8 @@ Table~\ref{tab:min_losses} reports the minimum batch loss values recorded during
     \centering
     \caption{Minimum batch loss values recorded during the final epoch (Epoch 199).}
     \label{tab:min_losses}
+    \setlength{\tabcolsep}{4pt}
+    \resizebox{\columnwidth}{!}{
     \begin{tabular}{@{}lccccc@{}}
         \toprule
         \textbf{Dataset} & \textbf{Total Loss} & \textbf{\texttt{cls\_loss}} & \textbf{\texttt{cluster\_loss}} & \textbf{\texttt{sup\_con\_loss}} & \textbf{\texttt{contrastive\_loss}} \\ \midrule
@@ -33,6 +46,7 @@ Table~\ref{tab:min_losses} reports the minimum batch loss values recorded during
         Stanford Cars    & 3.5244              & 0.0366                      & 0.6550                          & 0.3162                           & 4.5560                              \\
         CIFAR-100        & \multicolumn{5}{c}{\textit{Not finished}}                                                                                                         \\ \bottomrule
     \end{tabular}
+    }
 \end{table}
 
 Here, \texttt{cls\_loss} refers to the supervised classification loss (cross-entropy with ground-truth labels), 
