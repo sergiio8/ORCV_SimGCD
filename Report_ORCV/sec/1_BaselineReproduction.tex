@@ -1,0 +1,84 @@
+\section{Baseline Reproduction}
+\label{sec:intro}
+
+Throughout this section, we describe the experiments conducted to reproduce the baselines presented 
+in the SimGCD paper. We compare the obtained results against those reported in the original tables, 
+analyze the loss evolution, and discuss key findings regarding the accuracy on both 
+old (known) and new (novel) classes. Table~\ref{tab:dataset_stats} summarizes the dataset splits used in our experiments.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Statistics of the datasets used for Generalized Category Discovery (GCD).}
+    \label{tab:dataset_stats}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \multirow{2}{*}{\textbf{Dataset}} & \multicolumn{2}{c}{\textbf{Labelled ($D_L$)}} & \multicolumn{2}{c}{\textbf{Unlabelled ($D_U$)}} \\ \cmidrule(lr){2-3} \cmidrule(l){4-5}
+                      & \textbf{\# Images} & \textbf{\# Classes} & \textbf{\# Images} & \textbf{\# Classes} \\ \midrule
+        CUB-200-2011  & 1.5K               & 100                 & 4.5K               & 200                 \\
+        Stanford Cars & 2.0K               & 98                  & 6.1K               & 196                 \\
+        CIFAR-100     & --                 & --                  & --                 & --                  \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:min_losses} reports the minimum batch loss values recorded during the final training epoch.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Minimum batch loss values recorded during the final epoch (Epoch 199).}
+    \label{tab:min_losses}
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        \textbf{Dataset} & \textbf{Total Loss} & \textbf{\texttt{cls\_loss}} & \textbf{\texttt{cluster\_loss}} & \textbf{\texttt{sup\_con\_loss}} & \textbf{\texttt{contrastive\_loss}} \\ \midrule
+        CUB-200-2011     & 3.9345              & 0.1821                      & 1.0769                          & 0.5909                           & 4.5576                              \\
+        Stanford Cars    & 3.5244              & 0.0366                      & 0.6550                          & 0.3162                           & 4.5560                              \\
+        CIFAR-100        & \multicolumn{5}{c}{\textit{Not finished}}                                                                                                         \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+Here, \texttt{cls\_loss} refers to the supervised classification loss (cross-entropy with ground-truth labels), 
+\texttt{cluster\_loss} refers to the unsupervised classification loss (cross-entropy with pseudo-labels plus entropy regularization), 
+\texttt{sup\_con\_loss} refers to the supervised representation loss (contrastive loss among images sharing the same label), 
+and \texttt{contrastive\_loss} refers to the unsupervised representation loss (contrastive loss between two augmented views of each image). 
+Finally, Table~\ref{tab:simgcd_results} presents the evaluation accuracies obtained after 200 epochs.
+
+\begin{table*}[htbp]
+    \centering
+    \caption{Comparison of our reproduced SimGCD results (single run, 200 epochs) against the official values reported in the paper (3 runs) and the current GitHub repository (5 runs). All metrics are evaluation accuracies (\%) on the unlabelled training split ($D_U$).}
+    \label{tab:simgcd_results}
+    \begin{tabular}{@{}lccccccccc@{}}
+        \toprule
+        \multirow{2}{*}{\textbf{Dataset}} & \multicolumn{3}{c}{\textbf{Paper (3 runs)}} & \multicolumn{3}{c}{\textbf{Current GitHub (5 runs)}} & \multicolumn{3}{c}{\textbf{Ours (1 run)}} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(l){8-10}
+                      & \textbf{All} & \textbf{Old} & \textbf{New} & \textbf{All} & \textbf{Old} & \textbf{New} & \textbf{All} & \textbf{Old} & \textbf{New} \\ \midrule
+        CUB-200-2011  & 60.3$\pm$0.1 & 65.6$\pm$0.9 & 57.7$\pm$0.4 & 61.5$\pm$0.5 & 65.7$\pm$0.5 & 59.4$\pm$0.8 & 61.30 & 64.64 & 59.63 \\
+        Stanford Cars & 53.8$\pm$2.2 & 71.9$\pm$1.7 & 45.0$\pm$2.4 & 53.4$\pm$1.6 & 71.5$\pm$1.6 & 44.6$\pm$1.7 & 53.43 & 71.91 & 44.51 \\
+        CIFAR-100     & -- & -- & -- & -- & -- & -- & \multicolumn{3}{c}{\textit{Not finished}} \\ \bottomrule
+    \end{tabular}
+\end{table*}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/total_loss_curves.pdf}
+    \caption{Average total training loss over 200 epochs for the reproduced SimGCD baselines.}
+    \label{fig:loss_curves}
+\end{figure}
+
+
+
+From our runs, the most interesting findings are the following:
+\begin{enumerate}
+    \item Overall, our results align very well with the experiments reported in the paper and on GitHub. Most of the accuracies fall within the standard deviation in each category, as expected.
+    \item The most challenging metric is the \textbf{New} unlabelled categories, where we observe a significant difference in accuracy with respect to the \textbf{Old} unlabelled categories, particularly in Stanford Cars (71.91\% vs.\ 44.51\%) compared to CUB (64.64\% vs.\ 59.63\%). Interestingly, our CUB run achieves a very good result in this metric (59.63\%), above both the paper's mean (57.7\%) and the GitHub mean (59.4\%).
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
